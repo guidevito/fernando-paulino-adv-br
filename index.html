@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/fernando-paulino-home.jpg">
+  <link rel="stylesheet" href="styles.css?v=home-paulino">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -31,7 +32,8 @@
 
   <header class="site-header" aria-label="Cabeçalho">
     <nav class="nav">
-      <a class="brand" href="#topo" aria-label="Fernando Paulino Advocacia">
+      <a class="brand" href="#topo" aria-label="Início — Fernando Paulino Advocacia">
+        <span>Início</span>
         <img src="assets/logo-fernando-paulino-cropped.png" alt="Fernando Paulino Advogado">
       </a>
       <div class="nav-links" aria-label="Navegação principal">
@@ -45,20 +47,18 @@
 
   <main id="conteudo">
     <section class="hero" id="topo">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-actions">
-            <a class="btn btn-whatsapp" data-whatsapp href="https://api.whatsapp.com/send?phone=55011940341935&text=Ol%C3%A1%2C%20Dr.%20Fernando.%20Quero%20analisar%20meu%20caso%20trabalhista%20com%20seguran%C3%A7a." target="_blank" rel="noopener">
-              <span aria-hidden="true">✓</span> Quero analisar meu caso
-            </a>
-          </div>
-        </div>
-        <div class="hero-card" aria-label="Dr. Fernando Paulino">
-          <div class="portrait-wrap">
-            <img src="assets/dr-fernando-paulino-hero-final.png" alt="Dr. Fernando Paulino em escritório de advocacia">
-          </div>
-        </div>
+      <img class="hero-art" src="assets/fernando-paulino-home.jpg" width="1600" height="900" fetchpriority="high" alt="Dr. Fernando Paulino, advogado trabalhista">
+      <div class="hero-message">
+        <h1>Seus <em>direitos trabalhistas</em> começam com a orientação certa</h1>
+        <p>Atendimento jurídico estratégico para quem enfrenta problemas no trabalho.</p>
       </div>
+      <a class="hero-contact btn-whatsapp" data-whatsapp href="https://api.whatsapp.com/send?phone=55011940341935&text=Ol%C3%A1%2C%20Dr.%20Fernando.%20Quero%20analisar%20meu%20caso%20trabalhista%20com%20seguran%C3%A7a." target="_blank" rel="noopener">
+        <span>Falar com um advogado <span aria-hidden="true">→</span></span>
+      </a>
+      <p class="hero-note">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
+        Atendimento com sigilo e clareza
+      </p>
     </section>
 
     <section class="section" id="atuacao">
@@ -221,6 +221,6 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3.2A12.76 12.76 0 0 0 5.16 22.63L3.8 28.8l6.3-1.34A12.74 12.74 0 1 0 16.04 3.2Zm0 2.32a10.43 10.43 0 1 1-5.3 19.42l-.38-.23-3.68.78.79-3.55-.25-.39A10.43 10.43 0 0 1 16.04 5.52Zm-4.3 5.52c-.25 0-.65.1-.99.47-.34.38-1.3 1.27-1.3 3.1 0 1.82 1.33 3.58 1.52 3.83.19.25 2.57 4.12 6.36 5.62 3.15 1.24 3.8.99 4.48.93.68-.06 2.2-.9 2.51-1.77.31-.87.31-1.62.22-1.77-.09-.16-.34-.25-.71-.44-.37-.19-2.2-1.09-2.54-1.21-.34-.13-.59-.19-.84.19-.25.37-.96 1.21-1.18 1.46-.22.25-.43.28-.81.09-.37-.19-1.57-.58-2.99-1.85-1.1-.98-1.85-2.2-2.07-2.57-.22-.37-.02-.58.17-.76.17-.17.37-.43.56-.65.19-.22.25-.37.37-.62.12-.25.06-.47-.03-.65-.09-.19-.84-2.02-1.15-2.76-.3-.72-.61-.62-.84-.63h-.72Z"/></svg>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=home-paulino"></script>
 </body>
 </html>

@@ -87,6 +87,8 @@ img {
   text-decoration: none;
 }
 
+.brand span { display: none; }
+
 .brand img {
   width: 250px;
   height: 104px;
@@ -144,25 +146,68 @@ img {
 
 .hero {
   position: relative;
-  min-height: calc(100vh - 78px);
-  padding: 72px 0 42px;
+  margin: 0 auto;
+  width: min(100%, 1600px, max(900px, calc(205svh - 150px)));
+  background: #0b0d1b;
+  scroll-margin-top: 105px;
 }
 
-.hero-grid,
+.hero-art {
+  width: 100%;
+  height: auto;
+}
+
+.hero-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d1206;
+  text-decoration: none;
+  border-radius: 1.3vw;
+}
+
+.hero-contact:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.hero-contact span { pointer-events: none; }
+
+@media (min-width: 801px) {
+  /* Botão impresso na arte de 1600 × 900: x=90, y=613, 557 × 84. */
+  .hero-contact {
+    position: absolute;
+    left: 5.625%;
+    top: 68.11%;
+    width: 34.813%;
+    height: 9.334%;
+    background: transparent;
+    box-shadow: none;
+    transition: box-shadow .2s;
+  }
+
+  .hero-contact:hover {
+    box-shadow: 0 0 25px rgba(250, 193, 80, .45);
+  }
+
+  .hero-message,
+  .hero-note,
+  .hero-contact > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+  }
+}
+
 .section,
 .site-footer {
   width: min(1160px, calc(100% - 40px));
   margin: 0 auto;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(340px, .85fr);
-  gap: 54px;
-  align-items: center;
-}
-
-.hero-kicker,
 .section-kicker {
   display: inline-flex;
   align-items: center;
@@ -178,14 +223,6 @@ img {
   text-transform: uppercase;
 }
 
-.hero-kicker {
-  color: var(--gold-2);
-  border: 0;
-  background: transparent;
-  padding: 0;
-  font-size: .84rem;
-  letter-spacing: .18em;
-}
 
 h1,
 h2,
@@ -213,155 +250,6 @@ h2 {
 h3 {
   font-size: 1.04rem;
   letter-spacing: -.025em;
-}
-
-.hero-subtitle {
-  max-width: 640px;
-  color: rgba(255,255,255,.78);
-  font-size: clamp(1.04rem, 2vw, 1.24rem);
-  line-height: 1.72;
-}
-
-.pain-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 26px 0 30px;
-}
-
-.pain-pills a {
-  padding: 13px 16px;
-  border-radius: 999px;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,.13);
-  background: rgba(255,255,255,.07);
-  color: rgba(255,255,255,.88);
-  font-weight: 800;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.trust-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
-}
-
-.trust-row span {
-  padding: 10px 12px;
-  border-radius: 999px;
-  color: rgba(255,255,255,.78);
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.1);
-  font-size: .86rem;
-  font-weight: 700;
-}
-
-.hero-card {
-  position: relative;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.portrait-wrap {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0;
-  aspect-ratio: 1085 / 1450;
-  min-height: 0;
-  padding: 0;
-  background: transparent;
-}
-
-.portrait-wrap img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: center 18%;
-  filter: saturate(1.05) contrast(1.04);
-  border-radius: 0;
-}
-
-.portrait-hook {
-  position: absolute;
-  top: 28px;
-  left: 24px;
-  width: min(52%, 330px);
-  padding: 8px 12px 12px;
-  color: #07101f;
-  background: transparent;
-  font-size: clamp(1rem, 1.8vw, 1.34rem);
-  line-height: 1.08;
-  letter-spacing: -.025em;
-}
-
-.portrait-hook span,
-.portrait-hook strong {
-  display: block;
-}
-
-.portrait-hook span {
-  font-family: var(--sans);
-  font-size: 1.1em;
-  font-weight: 500;
-}
-
-.portrait-hook strong {
-  position: relative;
-  z-index: 1;
-  margin-top: 12px;
-  font-family: var(--serif);
-  font-size: .98em;
-  font-weight: 700;
-}
-
-.portrait-hook::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 9px;
-  height: 8px;
-  z-index: -1;
-  background: rgba(41, 196, 239, .68);
-  border-radius: 999px;
-  transform: none;
-}
-
-.lawyer-badge {
-  position: absolute;
-  left: 34px;
-  right: 34px;
-  bottom: 26px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  border: 1px solid rgba(215,173,72,.42);
-  background: rgba(8, 10, 22, .84);
-  backdrop-filter: blur(16px);
-}
-
-.lawyer-badge strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.12rem;
-  letter-spacing: -.04em;
-}
-
-.lawyer-badge span {
-  display: block;
-  margin-top: 4px;
-  color: var(--gold-2);
-  font-size: .86rem;
-  font-weight: 800;
 }
 
 .section {
@@ -804,31 +692,14 @@ h3 {
     font-size: .86rem;
   }
 
-  .hero {
-    padding-top: 38px;
-  }
-
-  .hero-grid,
   .intro,
   .proof {
     grid-template-columns: 1fr;
   }
 
-  .hero-card { order: 1; }
-  .hero-copy { order: 2; }
-
-  .hero-grid,
   .section,
   .site-footer {
     width: min(100% - 28px, 760px);
-  }
-
-  h1 {
-    font-size: clamp(3.05rem, 12vw, 5.4rem);
-  }
-
-  .hero-subtitle {
-    font-size: 1.04rem;
   }
 
   .services-grid,
@@ -856,6 +727,93 @@ h3 {
   .site-footer nav {
     justify-content: flex-start;
   }
+}
+
+@media (min-width: 801px) {
+  .nav { min-height: 76px; gap: 28px; }
+  .brand img { display: none; }
+  .brand span { display: block; }
+  .brand { color: var(--gold-2); font-size: .92rem; font-weight: 700; }
+  .nav-links { display: flex; margin-right: auto; }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    overflow: hidden;
+    padding-bottom: 20px;
+    text-align: center;
+  }
+
+  .hero-art {
+    width: 280%;
+    max-width: none;
+    margin-left: -162%;
+    height: 80vw;
+    object-fit: cover;
+    object-position: right top;
+    mask-image: linear-gradient(black 67%, transparent 100%);
+  }
+
+  .hero-message {
+    position: relative;
+    margin: -24px auto 20px;
+    width: min(92%, 510px);
+  }
+
+  .hero-message h1 {
+    margin: 0 0 14px;
+    font: 500 clamp(1.88rem, 8.8vw, 2.9rem)/1.06 Georgia, serif;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .hero-message em {
+    color: #efc466;
+    font-style: normal;
+  }
+
+  .hero-message p {
+    margin: 0 auto;
+    width: 96%;
+    font-size: clamp(.94rem, 3.8vw, 1.08rem);
+    line-height: 1.5;
+    color: #e4e3e7;
+    text-wrap: balance;
+  }
+
+  .hero-contact {
+    width: min(88%, 395px);
+    margin: auto;
+    min-height: 54px;
+    padding: 12px 8px;
+    font-size: clamp(1rem, 4.5vw, 1.16rem);
+    font-weight: 750;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #dda544, #ffe698 52%, #e4ac47);
+    border: 1px solid #f9dc8f;
+    box-shadow: 0 6px 24px #db9e2826;
+  }
+
+  .hero-contact span span {
+    margin-left: 6px;
+    font-size: 1.2em;
+  }
+
+  .hero-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 15px 0 0;
+    color: #d2d1d6;
+    font-size: .8rem;
+  }
+
+  .hero-note svg { color: var(--gold); }
+
+  .floating-whatsapp.hero-visible { visibility: hidden; }
+
+  #atuacao { padding-top: 24px; }
 }
 
 @media (max-width: 560px) {
@@ -886,44 +844,15 @@ h3 {
     font-size: .78rem;
   }
 
-  .hero {
-    min-height: auto;
-    padding: 26px 0 16px;
-  }
-
-  .hero-grid {
-    gap: 28px;
-  }
-
-  .hero-kicker,
   .section-kicker {
     font-size: .66rem;
     letter-spacing: .1em;
     line-height: 1.35;
   }
 
-  h1 {
-    margin-top: 18px;
-    font-size: clamp(2.5rem, 13vw, 4rem);
-    line-height: .94;
-  }
 
   h2 {
     font-size: clamp(2.1rem, 10vw, 3rem);
-  }
-
-  .pain-pills {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .pain-pills a {
-    text-align: center;
-  }
-
-  .hero-actions {
-    display: grid;
-    grid-template-columns: 1fr;
   }
 
   .btn {
@@ -932,36 +861,6 @@ h3 {
     text-align: center;
   }
 
-  .trust-row {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .hero-card {
-    border-radius: 26px;
-    padding: 12px;
-  }
-
-  .portrait-wrap,
-  .portrait-wrap img {
-    min-height: 0;
-  }
-
-  .lawyer-badge {
-    left: 22px;
-    right: 22px;
-    bottom: 22px;
-  }
-
-  .portrait-hook {
-    top: 18px;
-    left: 16px;
-    width: 62%;
-    padding: 7px 8px 11px;
-    font-size: .96rem;
-  }
-
-  .portrait-hook strong { margin-top: 10px; }
 
   .section {
     padding: 54px 0;
